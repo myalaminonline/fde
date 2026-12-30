@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltMobile — Next-Gen Smartphones</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            volt: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-volt-500 selection:text-white transition-colors duration-300">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <a href="#featured" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-volt-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-volt-500/25 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="text-lg font-extrabold tracking-tight">Volt<span class="text-volt-600 dark:text-volt-400">Mobile</span></span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#featured" class="hover:text-volt-600 dark:hover:text-volt-400 transition-colors">Featured</a>
+          <a href="#catalog" class="hover:text-volt-600 dark:hover:text-volt-400 transition-colors">Catalog</a>
+          <a href="#compare" class="hover:text-volt-600 dark:hover:text-volt-400 transition-colors">Compare</a>
+          <a href="#reviews" class="hover:text-volt-600 dark:hover:text-volt-400 transition-colors">Reviews</a>
+          <a href="#owner" class="hover:text-volt-600 dark:hover:text-volt-400 transition-colors">Owner</a>
+        </nav>
+
+        <!-- Search, Theme Toggle & Cart -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 md:flex-initial justify-end">
+          <!-- Live Search Input -->
+          <div class="relative w-full max-w-[200px] sm:max-w-[240px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="navSearchInput"
+              type="text"
+              placeholder="Search phones..."
+              aria-label="Search smartphones"
+              class="w-full pl-9 pr-3 py-1.5 text-sm rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-volt-500 transition-all placeholder:text-slate-400"
+            />
+          </div>
+
+          <!-- Theme Toggle Button -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="Toggle dark or light mode"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-volt-600 dark:hover:text-volt-400 transition-colors shrink-0"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- Cart Button -->
+          <button
+            id="openCartBtn"
+            type="button"
+            aria-label="Open shopping cart"
+            class="relative flex items-center gap-2 px-3 py-2 rounded-xl bg-volt-600 hover:bg-volt-700 text-white text-sm font-semibold shadow-md shadow-volt-600/20 transition-all shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-white text-volt-700">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Links -->
+      <div class="flex md:hidden items-center justify-between gap-1 overflow-x-auto py-2 border-t border-slate-200/70 dark:border-slate-800/70 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-400">
+        <a href="#featured" class="px-1.5 sm:px-2 py-1 whitespace-nowrap shrink-0 hover:text-volt-500">Featured</a>
+        <a href="#catalog" class="px-1.5 sm:px-2 py-1 whitespace-nowrap shrink-0 hover:text-volt-500">Catalog</a>
+        <a href="#compare" class="px-1.5 sm:px-2 py-1 whitespace-nowrap shrink-0 hover:text-volt-500">Compare</a>
+        <a href="#reviews" class="px-1.5 sm:px-2 py-1 whitespace-nowrap shrink-0 hover:text-volt-500">Reviews</a>
+        <a href="#owner" class="px-1.5 sm:px-2 py-1 whitespace-nowrap shrink-0 hover:text-volt-500">Owner</a>
+        <a href="#faq" class="px-1.5 sm:px-2 py-1 whitespace-nowrap shrink-0 hover:text-volt-500">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="featured" class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <!-- Subtle Background Glow -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-volt-500/15 dark:bg-volt-500/20 blur-3xl"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Text Content -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-volt-500/10 border border-volt-500/20 text-volt-600 dark:text-volt-400 text-xs font-semibold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-volt-500 animate-pulse"></span>
+              2026 Flagship Release
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+              Volt X1 Ultra.<br />
+              <span class="bg-gradient-to-r from-volt-500 via-cyan-500 to-emerald-400 bg-clip-text text-transparent">Titanium. Pure Speed.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0">
+              Engineered with aerospace-grade titanium, a 200MP periscope studio camera, and the all-new VoltCore A19 Pro silicon for unmatched mobile performance.
+            </p>
+
+            <!-- Flagship Key Specs Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Display</div>
+                <div class="text-sm font-bold mt-0.5">6.9" 144Hz OLED</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Camera</div>
+                <div class="text-sm font-bold mt-0.5">200MP Quad Pro</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Battery</div>
+                <div class="text-sm font-bold mt-0.5">5,600mAh 100W</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Chipset</div>
+                <div class="text-sm font-bold mt-0.5">VoltCore A19</div>
+              </div>
+            </div>
+
+            <!-- Price & CTAs -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+              <div class="text-center sm:text-left">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Starting at</div>
+                <div class="text-3xl font-extrabold">$1,199 <span class="text-sm font-normal text-slate-500">or $49.95/mo</span></div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button
+                  id="heroShopFlagshipBtn"
+                  type="button"
+                  class="px-6 py-3.5 rounded-2xl bg-volt-600 hover:bg-volt-700 text-white font-semibold shadow-lg shadow-volt-600/25 transition-all hover:-translate-y-0.5"
+                >
+                  Shop Flagship
+                </button>
+                <a
+                  href="#catalog"
+                  class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-volt-500 font-semibold transition-all"
+                >
+                  Browse All
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Flagship Phone SVG Illustration -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-[340px] flex items-center justify-center">
+              <div class="absolute inset-0 bg-gradient-to-tr from-volt-500/30 to-cyan-400/20 rounded-full blur-3xl"></div>
+              <div id="heroPhoneVisual" class="relative w-full drop-shadow-2xl transition-transform duration-500 hover:scale-[1.03]">
+                <!-- Populated with rich inline SVG via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VALUE PROPOSITIONS / TRUST BAR ==================== -->
+    <section class="border-y border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-volt-500/10 text-volt-600 dark:text-volt-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm">Free Express Shipping</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Next-day insured delivery</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm">1-Year Official Warranty</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Certified hardware coverage</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm">14-Day Returns</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">No-hassle full refund</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm">0% Installments</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Up to 24 months APR-free</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FILTERABLE SMARTPHONE CATALOG ==================== -->
+    <section id="catalog" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Smartphone Catalog</h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">Choose your finish and storage capacity. Use promo code <span class="font-mono font-bold text-volt-600 dark:text-volt-400">VOLT10</span> for 10% off.</p>
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-3">
+            <label for="sortSelect" class="text-sm font-medium text-slate-500 dark:text-slate-400 shrink-0">Sort by:</label>
+            <select
+              id="sortSelect"
+              class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-volt-500"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryPills" class="flex flex-wrap items-center gap-2.5 mb-8">
+          <button data-category="All" class="cat-pill px-4 py-2 rounded-full text-sm font-semibold bg-volt-600 text-white shadow-md shadow-volt-600/20 transition-all">All</button>
+          <button data-category="Flagship" class="cat-pill px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-volt-500 transition-all">Flagship</button>
+          <button data-category="Mid-Range" class="cat-pill px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-volt-500 transition-all">Mid-Range</button>
+          <button data-category="Budget" class="cat-pill px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-volt-500 transition-all">Budget</button>
+          <button data-category="Foldable" class="cat-pill px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-volt-500 transition-all">Foldable</button>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyCatalogState" class="hidden text-center py-16 bg-white dark:bg-slate-900/60 rounded-3xl border border-slate-200 dark:border-slate-800">
+          <p class="text-lg font-bold">No smartphones found</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try adjusting your search query or category filter.</p>
+          <button id="resetFiltersBtn" type="button" class="mt-4 px-5 py-2.5 rounded-xl bg-volt-600 text-white text-sm font-semibold hover:bg-volt-700 transition-colors">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE PHONE COMPARISON TOOL ==================== -->
+    <section id="compare" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Compare Side by Side</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2">Select any two models to compare displays, chipsets, cameras, battery life, and pricing.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+          <!-- Selector Header -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-6 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50">
+            <div>
+              <label for="compareSelectA" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Device A</label>
+              <select id="compareSelectA" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-volt-500"></select>
+            </div>
+            <div>
+              <label for="compareSelectB" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Device B</label>
+              <select id="compareSelectB" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-volt-500"></select>
+            </div>
+          </div>
+
+          <!-- Comparison Body -->
+          <div id="compareTableBody" class="p-6">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMER REVIEWS GRID ==================== -->
+    <section id="reviews" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Loved by Tech Enthusiasts</h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">Verified reviews from real VoltMobile customers.</p>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-amber-500/10 border border-amber-500/20">
+            <span class="text-amber-500 text-lg">★★★★★</span>
+            <span class="font-bold text-sm">4.9 / 5.0</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">(2,480+ reviews)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Verified Buyer</span>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                "The Volt X1 Ultra's 200MP camera is unreal in low light. Battery easily lasts two full days, and VoltMobile's express shipping arrived in less than 20 hours!"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-volt-500 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">AK</div>
+              <div>
+                <div class="font-bold text-sm">Arif Khan</div>
+                <div class="text-xs text-slate-500">Purchased Volt X1 Ultra (512GB)</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Verified Buyer</span>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                "Switched to the AeroFold Z6 for multitasking on the go. The crease is practically invisible and the hinge feels rock solid. Best tech purchase this year."
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center text-white font-bold text-sm">SM</div>
+              <div>
+                <div class="font-bold text-sm">Sarah Mitchell</div>
+                <div class="text-xs text-slate-500">Purchased AeroFold Z6 (1TB)</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Verified Buyer</span>
+              </div>
+              <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                "Picked up the Pixelis 9a for my sister. For a mid-range phone, the 120Hz OLED screen and clean software feel like a $1,000 flagship. Used VOLT10 and saved $55!"
+              </p>
+            </div>
+            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white font-bold text-sm">DL</div>
+              <div>
+                <div class="font-bold text-sm">David Lin</div>
+                <div class="text-xs text-slate-500">Purchased Pixelis 9a (256GB)</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OWNER PROFILE SECTION (DEMO) ==================== -->
+  <section id="owner" class="py-16 sm:py-24 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-volt-500/10 text-volt-600 dark:text-volt-400 text-xs font-bold uppercase tracking-wider mb-3">
+          Meet the Owner
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">The Person Behind VoltMobile</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-2">A look at the vision and story behind the store.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-slate-50 dark:bg-slate-950/60 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 lg:p-10 shadow-sm">
+        <!-- Portrait -->
+        <div class="lg:col-span-4">
+          <div class="relative max-w-xs mx-auto">
+            <div class="absolute -inset-3 bg-gradient-to-tr from-volt-500/20 to-cyan-400/20 rounded-[2rem] blur-xl pointer-events-none"></div>
+            <div class="relative rounded-3xl overflow-hidden shadow-xl ring-1 ring-slate-200 dark:ring-slate-800">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&amp;fit=crop&amp;w=640&amp;h=640&amp;q=85"
+                alt="Stock portrait used for the fictional VoltMobile owner profile"
+                width="640"
+                height="640"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                class="w-full aspect-square object-cover"
+              />
+              <div class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-slate-950/90 via-slate-950/70 to-transparent text-white pt-12">
+                <div class="text-lg font-extrabold">Adrian Vale</div>
+                <div class="text-xs text-slate-300">Founder &amp; CEO, VoltMobile</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biography & Fake Details -->
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Founder Profile
+            </span>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Dummy profile for demonstration</span>
+          </div>
+
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">“Great technology should feel effortless from the moment you unbox it.”</h3>
+            <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Adrian Vale is a fictional technology entrepreneur and industrial design enthusiast. In his made-up backstory, he spent more than a decade leading mobile hardware teams before founding VoltMobile in 2024 with a mission to make unlocked flagship phones easier to compare, buy, and enjoy.
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              When he is not testing camera sensors or sketching titanium phone frames, Adrian enjoys cycling along the coast, collecting mechanical keyboards, and mentoring first-time product designers.
+            </p>
+          </div>
+
+          <!-- Quick Facts Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Headquarters</div>
+              <div class="font-bold text-sm mt-0.5">San Francisco, California</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Industry Experience</div>
+              <div class="font-bold text-sm mt-0.5">12+ years in consumer tech</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Daily Driver</div>
+              <div class="font-bold text-sm mt-0.5">Volt X1 Ultra • 512GB</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Contact (Fictional)</div>
+              <div class="font-bold text-sm mt-0.5 break-all">adrian.vale@voltmobile.example</div>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Note: The portrait is a stock photo from Unsplash. Adrian Vale, his biography, and all contact details above are fictional.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE FAQ ACCORDION ==================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Frequently Asked Questions</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2">Everything you need to know about ordering from VoltMobile.</p>
+        </div>
+
+        <div id="faqContainer" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+        <span class="w-6 h-6 rounded-lg bg-volt-600 text-white flex items-center justify-center text-xs">⚡</span>
+        VoltMobile
+      </div>
+      <p>© 2026 VoltMobile Inc. All smartphones are factory unlocked & 5G ready.</p>
+      <div class="flex items-center gap-4">
+        <a href="#featured" class="hover:text-volt-500">Top</a>
+        <a href="#catalog" class="hover:text-volt-500">Catalog</a>
+        <a href="#compare" class="hover:text-volt-500">Compare</a>
+        <a href="#owner" class="hover:text-volt-500">Owner</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== QUICK SPECS MODAL ==================== -->
+  <div id="specsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="specsModalTitle" class="text-lg font-extrabold">Phone Specs</h3>
+        <button id="closeSpecsModalBtn" type="button" aria-label="Close specs modal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="specsModalBody" class="p-6 overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT SHOPPING CART DRAWER ==================== -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm transition-opacity">
+    <aside
+      id="cartDrawer"
+      class="absolute right-0 top-0 h-full w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col translate-x-full transition-transform duration-300"
+    >
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between px-6 py-5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <h3 class="text-lg font-extrabold">Your Cart</h3>
+          <span id="drawerItemCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-volt-500/10 text-volt-600 dark:text-volt-400">0 items</span>
+        </div>
+        <button id="closeCartBtn" type="button" aria-label="Close cart" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Cart Footer: Promo + Totals + Checkout -->
+      <div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-4">
+        <!-- Promo Code -->
+        <div>
+          <div class="flex gap-2">
+            <input
+              id="promoInput"
+              type="text"
+              placeholder="Promo code (try VOLT10)"
+              class="flex-1 px-3.5 py-2 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500 uppercase"
+            />
+            <button id="applyPromoBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-semibold hover:bg-volt-600 transition-colors">
+              Apply
+            </button>
+          </div>
+          <p id="promoFeedback" class="text-xs mt-1.5 hidden"></p>
+        </div>
+
+        <!-- Totals -->
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-slate-600 dark:text-slate-400">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+          <div id="cartDiscountRow" class="hidden justify-between text-emerald-600 dark:text-emerald-400 font-medium">
+            <span>Discount (VOLT10 - 10%)</span>
+            <span id="cartDiscount">-$0.00</span>
+          </div>
+          <div class="flex justify-between text-slate-600 dark:text-slate-400">
+            <span>Express Shipping</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-medium">FREE</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold pt-2 border-t border-slate-200 dark:border-slate-800">
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+        </div>
+
+        <button
+          id="proceedCheckoutBtn"
+          type="button"
+          class="w-full py-3.5 rounded-2xl bg-volt-600 hover:bg-volt-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold shadow-lg shadow-volt-600/25 transition-all"
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+        <h3 id="checkoutModalTitle" class="text-lg font-extrabold">Secure Checkout</h3>
+        <button id="closeCheckoutBtn" type="button" aria-label="Close checkout" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <form id="checkoutForm" class="p-6 space-y-4 overflow-y-auto" novalidate>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-slate-500">Order Total</div>
+            <div id="checkoutSummaryTotal" class="text-xl font-extrabold text-volt-600 dark:text-volt-400">$0.00</div>
+          </div>
+          <div id="checkoutSummaryCount" class="text-xs font-semibold px-3 py-1 rounded-full bg-volt-500/10 text-volt-600 dark:text-volt-400">0 items</div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="coName" class="block text-xs font-semibold mb-1">Full Name *</label>
+            <input id="coName" type="text" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500" />
+          </div>
+          <div>
+            <label for="coEmail" class="block text-xs font-semibold mb-1">Email Address *</label>
+            <input id="coEmail" type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="coAddress" class="block text-xs font-semibold mb-1">Shipping Address *</label>
+          <input id="coAddress" type="text" required placeholder="742 Evergreen Terrace, Apt 4B" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="coCity" class="block text-xs font-semibold mb-1">City *</label>
+            <input id="coCity" type="text" required placeholder="San Francisco" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500" />
+          </div>
+          <div>
+            <label for="coZip" class="block text-xs font-semibold mb-1">ZIP / Postal *</label>
+            <input id="coZip" type="text" required placeholder="94107" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500" />
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <label for="coCard" class="block text-xs font-semibold mb-1">Card Number (Demo) *</label>
+          <input id="coCard" type="text" required maxlength="19" placeholder="4242 4242 4242 4242" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500 font-mono" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="coExp" class="block text-xs font-semibold mb-1">Expiry (MM/YY) *</label>
+            <input id="coExp" type="text" required maxlength="5" placeholder="08/29" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500 font-mono" />
+          </div>
+          <div>
+            <label for="coCvc" class="block text-xs font-semibold mb-1">CVC *</label>
+            <input id="coCvc" type="text" required maxlength="4" placeholder="842" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-volt-500 font-mono" />
+          </div>
+        </div>
+
+        <p id="checkoutError" class="text-xs font-medium text-rose-500 hidden"></p>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-volt-600 hover:bg-volt-700 text-white font-bold shadow-lg shadow-volt-600/25 transition-all">
+          Place Order
+        </button>
+      </form>
+
+      <!-- Order Confirmation View -->
+      <div id="orderConfirmationView" class="hidden p-8 text-center space-y-5 overflow-y-auto">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <h4 class="text-2xl font-extrabold">Order Confirmed!</h4>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thank you for shopping with VoltMobile.</p>
+        </div>
+        <div id="confirmationDetails" class="text-left p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm space-y-2">
+          <!-- Populated dynamically -->
+        </div>
+        <button id="continueShoppingBtn" type="button" class="w-full py-3 rounded-2xl bg-volt-600 hover:bg-volt-700 text-white font-bold transition-colors">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      // ==================== 1. SMARTPHONE CATALOG DATA ====================
+      const PHONES = [
+        {
+          id: 'volt-x1-ultra',
+          name: 'Volt X1 Ultra',
+          brand: 'Volt',
+          category: 'Flagship',
+          basePrice: 1199,
+          rating: 4.9,
+          reviews: 642,
+          badge: 'Flagship',
+          isFoldable: false,
+          colors: [
+            { name: 'Titanium Black', hex: '#1e293b', accent: '#6366f1' },
+            { name: 'Desert Gold', hex: '#b48a5a', accent: '#f59e0b' },
+            { name: 'Arctic Silver', hex: '#cbd5e1', accent: '#06b6d4' }
+          ],
+          storages: [
+            { size: '256GB', delta: 0 },
+            { size: '512GB', delta: 150 },
+            { size: '1TB', delta: 350 }
+          ],
+          specs: {
+            display: '6.9" LTPO OLED, 144Hz, 3000 nits',
+            chip: 'VoltCore A19 Pro (3nm)',
+            camera: '200MP Main + 50MP 5x Periscope + 48MP UW',
+            battery: '5,600mAh • 100W Wired / 50W Wireless',
+            storage: '256GB / 512GB / 1TB UFS 4.1',
+            os: 'VoltOS 16 (7 yrs updates)',
+            durability: 'Grade 5 Titanium • IP68'
+          }
+        },
+        {
+          id: 'aerofold-z6',
+          name: 'AeroFold Z6',
+          brand: 'Aero',
+          category: 'Foldable',
+          basePrice: 1799,
+          rating: 4.8,
+          reviews: 318,
+          badge: 'Foldable',
+          isFoldable: true,
+          colors: [
+            { name: 'Obsidian Carbon', hex: '#0f172a', accent: '#8b5cf6' },
+            { name: 'Emerald Frost', hex: '#065f46', accent: '#10b981' }
+          ],
+          storages: [
+            { size: '512GB', delta: 0 },
+            { size: '1TB', delta: 200 }
+          ],
+          specs: {
+            display: '7.9" Unfolded OLED 120Hz + 6.4" Cover',
+            chip: 'SnapCore 8 Elite Gen 2',
+            camera: '108MP Main + 50MP Telephoto + 12MP UW',
+            battery: '5,200mAh Dual-Cell • 67W Fast Charge',
+            storage: '512GB / 1TB UFS 4.0',
+            os: 'FoldOS 6 (Multi-Window)',
+            durability: 'Zero-Gap Titanium Hinge • IPX8'
+          }
+        },
+        {
+          id: 'nova-pro-16',
+          name: 'Nova Pro 16',
+          brand: 'Nova',
+          category: 'Flagship',
+          basePrice: 999,
+          rating: 4.9,
+          reviews: 512,
+          badge: 'Best Seller',
+          isFoldable: false,
+          colors: [
+            { name: 'Midnight Blue', hex: '#1e3a8a', accent: '#38bdf8' },
+            { name: 'Graphite', hex: '#334155', accent: '#818cf8' },
+            { name: 'Rose Quartz', hex: '#be185d', accent: '#f472b6' }
+          ],
+          storages: [
+            { size: '256GB', delta: 0 },
+            { size: '512GB', delta: 120 }
+          ],
+          specs: {
+            display: '6.5" Super Retina OLED, 120Hz',
+            chip: 'Nova Silicon N4 Pro',
+            camera: '50MP ProRAW Triple System',
+            battery: '5,000mAh • 65W Wired / 30W MagCharge',
+            storage: '256GB / 512GB NVMe',
+            os: 'NovaOS 16',
+            durability: 'Ceramic Shield • IP68'
+          }
+        },
+        {
+          id: 'pixelis-9a',
+          name: 'Pixelis 9a',
+          brand: 'Pixelis',
+          category: 'Mid-Range',
+          basePrice: 549,
+          rating: 4.8,
+          reviews: 429,
+          badge: 'Editor Pick',
+          isFoldable: false,
+          colors: [
+            { name: 'Sage Green', hex: '#3f6212', accent: '#84cc16' },
+            { name: 'Porcelain', hex: '#e2e8f0', accent: '#6366f1' },
+            { name: 'Charcoal', hex: '#27272a', accent: '#a855f7' }
+          ],
+          storages: [
+            { size: '128GB', delta: 0 },
+            { size: '256GB', delta: 70 }
+          ],
+          specs: {
+            display: '6.3" Actua OLED, 120Hz, HDR10+',
+            chip: 'Tensor G5 AI Processor',
+            camera: '64MP Computational Main + 13MP UW',
+            battery: '5,100mAh • 45W Fast Charge',
+            storage: '128GB / 256GB UFS 3.1',
+            os: 'Clean Android 16',
+            durability: 'Recycled Aluminum • IP67'
+          }
+        },
+        {
+          id: 'pulse-5g-edge',
+          name: 'Pulse 5G Edge',
+          brand: 'Pulse',
+          category: 'Mid-Range',
+          basePrice: 479,
+          rating: 4.6,
+          reviews: 274,
+          badge: 'Gaming',
+          isFoldable: false,
+          colors: [
+            { name: 'Cyber Cyan', hex: '#0e7490', accent: '#22d3ee' },
+            { name: 'Stealth Matte', hex: '#18181b', accent: '#f43f5e' }
+          ],
+          storages: [
+            { size: '128GB', delta: 0 },
+            { size: '256GB', delta: 60 }
+          ],
+          specs: {
+            display: '6.7" Curved AMOLED, 144Hz',
+            chip: 'Dimensity 8400 Ultra',
+            camera: '108MP OIS Main + 8MP UW',
+            battery: '5,500mAh • 80W TurboCharge',
+            storage: '128GB / 256GB UFS 4.0',
+            os: 'PulseUI 5 (Game Mode)',
+            durability: 'Gorilla Glass Victus • IP65'
+          }
+        },
+        {
+          id: 'flipcore-mini',
+          name: 'FlipCore Mini',
+          brand: 'Volt',
+          category: 'Foldable',
+          basePrice: 899,
+          rating: 4.7,
+          reviews: 195,
+          badge: 'Compact',
+          isFoldable: true,
+          colors: [
+            { name: 'Lavender Mist', hex: '#6d28d9', accent: '#c084fc' },
+            { name: 'Mint Cream', hex: '#0f766e', accent: '#2dd4bf' }
+          ],
+          storages: [
+            { size: '256GB', delta: 0 },
+            { size: '512GB', delta: 100 }
+          ],
+          specs: {
+            display: '6.8" Flex OLED 120Hz + 3.6" Outer Screen',
+            chip: 'SnapCore 8s Gen 3',
+            camera: '50MP Dual FlexCam',
+            battery: '4,400mAh • 45W Fast Charge',
+            storage: '256GB / 512GB UFS 4.0',
+            os: 'VoltOS Flex Edition',
+            durability: 'Armor Aluminum • IPX8'
+          }
+        },
+        {
+          id: 'corelite-s4',
+          name: 'CoreLite S4',
+          brand: 'Core',
+          category: 'Budget',
+          basePrice: 249,
+          rating: 4.5,
+          reviews: 380,
+          badge: 'Great Value',
+          isFoldable: false,
+          colors: [
+            { name: 'Ocean Blue', hex: '#1d4ed8', accent: '#60a5fa' },
+            { name: 'Slate Gray', hex: '#475569', accent: '#94a3b8' }
+          ],
+          storages: [
+            { size: '128GB', delta: 0 },
+            { size: '256GB', delta: 40 }
+          ],
+          specs: {
+            display: '6.6" FHD+ AMOLED, 90Hz',
+            chip: 'SnapCore 6 Gen 2',
+            camera: '50MP AI Dual Camera',
+            battery: '5,000mAh • 33W Fast Charge',
+            storage: '128GB / 256GB + microSD',
+            os: 'Android 16 Lite',
+            durability: 'Splash Resistant • IP54'
+          }
+        },
+        {
+          id: 'spark-go-5g',
+          name: 'Spark Go 5G',
+          brand: 'Spark',
+          category: 'Budget',
+          basePrice: 189,
+          rating: 4.4,
+          reviews: 215,
+          badge: 'Entry 5G',
+          isFoldable: false,
+          colors: [
+            { name: 'Sunset Coral', hex: '#c2410c', accent: '#fb923c' },
+            { name: 'Jet Black', hex: '#171717', accent: '#38bdf8' }
+          ],
+          storages: [
+            { size: '64GB', delta: 0 },
+            { size: '128GB', delta: 30 }
+          ],
+          specs: {
+            display: '6.5" HD+ IPS, 90Hz',
+            chip: 'Dimensity 6300 5G',
+            camera: '50MP Main + 2MP Depth',
+            battery: '5,200mAh • 25W USB-C',
+            storage: '64GB / 128GB + microSD',
+            os: 'Android 16 Go',
+            durability: 'Polycarbonate Unibody • IP52'
+          }
+        }
+      ];
+
+      const FAQS = [
+        {
+          q: 'Are all smartphones sold on VoltMobile factory unlocked?',
+          a: 'Yes! Every device is 100% factory unlocked and compatible with all major global 5G and 4G LTE carriers, including physical SIM and eSIM support.'
+        },
+        {
+          q: 'How does the 14-day return policy work?',
+          a: 'If you are not completely satisfied with your new smartphone, you can initiate a free return within 14 days of delivery for a full refund—no restocking fees.'
+        },
+        {
+          q: 'Can I use a promo code on flagship and foldable phones?',
+          a: 'Absolutely. Enter code VOLT10 in your shopping cart drawer to instantly receive 10% off your entire order, including our newest flagships and foldables.'
+        },
+        {
+          q: 'How fast is Free Express Shipping?',
+          a: 'Orders placed before 4:00 PM ship the same business day via insured next-day express courier at zero extra cost.'
+        }
+      ];
+
+      // ==================== 2. APPLICATION STATE ====================
+      const state = {
+        category: 'All',
+        search: '',
+        sort: 'featured',
+        // Track selected color index & storage index per phone card
+        selections: {},
+        cart: [],
+        promoApplied: false
+      };
+
+      PHONES.forEach(p => {
+        state.selections[p.id] = { colorIdx: 0, storageIdx: 0 };
+      });
+
+      // ==================== 3. INLINE SVG PHONE GENERATOR ====================
+      function createPhoneSVG(phone, colorObj, large = false) {
+        const uid = `${phone.id}-${Math.random().toString(36).slice(2, 7)}`;
+        const frameColor = colorObj.hex;
+        const accentColor = colorObj.accent;
+
+        if (phone.isFoldable) {
+          // Crisp Unfolded / Dual-Pane Foldable Smartphone SVG
+          return `
+            <svg viewBox="0 0 260 220" class="w-full ${large ? 'max-h-[340px]' : 'h-48'} mx-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${phone.name} illustration">
+              <defs>
+                <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0f172a" />
+                  <stop offset="50%" stop-color="${accentColor}" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#020617" />
+                </linearGradient>
+                <linearGradient id="frame-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="${frameColor}" />
+                  <stop offset="50%" stop-color="#475569" />
+                  <stop offset="100%" stop-color="${frameColor}" />
+                </linearGradient>
+              </defs>
+              <!-- Soft Shadow -->
+              <ellipse cx="130" cy="206" rx="95" ry="8" fill="#000" opacity="0.22" />
+              <!-- Outer Metallic Body -->
+              <rect x="26" y="14" width="208" height="184" rx="22" fill="url(#frame-${uid})" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+              <!-- Inner Foldable OLED Display -->
+              <rect x="33" y="21" width="194" height="170" rx="16" fill="url(#bg-${uid})" />
+              <!-- Subtle Center Hinge Crease -->
+              <line x1="130" y1="21" x2="130" y2="191" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+              <!-- Abstract Wallpaper Orbs -->
+              <circle cx="85" cy="95" r="38" fill="${accentColor}" opacity="0.35" />
+              <circle cx="175" cy="115" r="44" fill="#38bdf8" opacity="0.25" />
+              <!-- Screen UI Details -->
+              <text x="50" y="54" fill="#fff" font-family="Inter, sans-serif" font-size="18" font-weight="700" opacity="0.95">09:41</text>
+              <text x="50" y="68" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="8" opacity="0.8">FoldOS • 5G</text>
+              <!-- Split-screen App Cards -->
+              <rect x="46" y="86" width="72" height="44" rx="10" fill="rgba(255,255,255,0.14)" />
+              <rect x="142" y="42" width="72" height="88" rx="10" fill="rgba(255,255,255,0.14)" />
+              <rect x="152" y="54" width="52" height="8" rx="4" fill="rgba(255,255,255,0.5)" />
+              <rect x="152" y="68" width="38" height="6" rx="3" fill="rgba(255,255,255,0.3)" />
+              <!-- Dock -->
+              <rect x="75" y="166" width="110" height="16" rx="8" fill="rgba(15,23,42,0.55)" />
+              <circle cx="95" cy="174" r="4.5" fill="#6366f1" />
+              <circle cx="118" cy="174" r="4.5" fill="#10b981" />
+              <circle cx="142" cy="174" r="4.5" fill="#f59e0b" />
+              <circle cx="165" cy="174" r="4.5" fill="#ec4899" />
+            </svg>
+          `;
+        }
+
+        // Crisp Standard Slab Smartphone SVG
+        return `
+          <svg viewBox="0 0 180 240" class="w-full ${large ? 'max-h-[380px]' : 'h-48'} mx-auto select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${phone.name} illustration">
+            <defs>
+              <linearGradient id="screen-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#020617" />
+                <stop offset="48%" stop-color="${accentColor}" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="body-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${frameColor}" />
+                <stop offset="50%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="${frameColor}" />
+              </linearGradient>
+              <linearGradient id="glare-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+                <stop offset="45%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <!-- Ground Shadow -->
+            <ellipse cx="90" cy="228" rx="52" ry="7" fill="#000" opacity="0.25" />
+            <!-- Side Buttons -->
+            <rect x="31" y="64" width="3" height="22" rx="1.5" fill="${frameColor}" />
+            <rect x="146" y="76" width="3" height="28" rx="1.5" fill="${frameColor}" />
+            <!-- Outer Chassis -->
+            <rect x="34" y="10" width="112" height="212" rx="24" fill="url(#body-${uid})" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+            <!-- Inner Black Bezel -->
+            <rect x="38" y="14" width="104" height="204" rx="20" fill="#020617" />
+            <!-- OLED Screen -->
+            <rect x="42" y="18" width="96" height="196" rx="17" fill="url(#screen-${uid})" />
+            <!-- Wallpaper Glow Orbs -->
+            <circle cx="112" cy="82" r="34" fill="${accentColor}" opacity="0.45" />
+            <circle cx="65" cy="152" r="38" fill="#38bdf8" opacity="0.28" />
+            <!-- Dynamic Island / Punch Hole -->
+            <rect x="74" y="25" width="32" height="8" rx="4" fill="#020617" />
+            <circle cx="99" cy="29" r="2" fill="#1e293b" />
+            <!-- Lock Screen Clock & Date -->
+            <text x="90" y="66" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5">09:41</text>
+            <text x="90" y="79" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="7.5" font-weight="500" opacity="0.85">WED, DEC 30</text>
+            <!-- Glass Widget Cards -->
+            <rect x="52" y="100" width="76" height="32" rx="10" fill="rgba(255,255,255,0.14)" />
+            <circle cx="64" cy="116" r="6" fill="#fff" opacity="0.85" />
+            <rect x="75" y="110" width="42" height="5" rx="2.5" fill="#fff" opacity="0.75" />
+            <rect x="75" y="119" width="28" height="4" rx="2" fill="#fff" opacity="0.45" />
+            <!-- Bottom App Bar -->
+            <rect x="52" y="182" width="76" height="20" rx="10" fill="rgba(15,23,42,0.55)" />
+            <circle cx="66" cy="192" r="5" fill="#6366f1" />
+            <circle cx="82" cy="192" r="5" fill="#10b981" />
+            <circle cx="98" cy="192" r="5" fill="#f59e0b" />
+            <circle cx="114" cy="192" r="5" fill="#ec4899" />
+            <!-- Home Indicator -->
+            <rect x="73" y="207" width="34" height="3" rx="1.5" fill="#ffffff" opacity="0.65" />
+            <!-- Glass Glare Overlay -->
+            <polygon points="42,18 138,18 42,140" fill="url(#glare-${uid})" />
+          </svg>
+        `;
+      }
+
+      // ==================== 4. HELPERS ====================
+      const formatPrice = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        const bg = type === 'success'
+          ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+          : 'bg-rose-600 text-white';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold ${bg} transition-all duration-300 translate-y-2 opacity-0`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-white'}"></span>
+          <span>${message}</span>
+        `;
+        container.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 2800);
+      }
+
+      // ==================== 5. RENDER HERO VISUAL ====================
+      function renderHeroVisual() {
+        const flagship = PHONES[0];
+        document.getElementById('heroPhoneVisual').innerHTML = createPhoneSVG(flagship, flagship.colors[0], true);
+      }
+
+      // ==================== 6. RENDER CATALOG ====================
+      function getFilteredPhones() {
+        let list = PHONES.filter(p => {
+          const matchesCat = state.category === 'All' || p.category === state.category;
+          const q = state.search.trim().toLowerCase();
+          const matchesSearch = !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.specs.chip.toLowerCase().includes(q) ||
+            p.specs.camera.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+
+        if (state.sort === 'price-asc') {
+          list.sort((a, b) => a.basePrice - b.basePrice);
+        } else if (state.sort === 'price-desc') {
+          list.sort((a, b) => b.basePrice - a.basePrice);
+        } else if (state.sort === 'rating-desc') {
+          list.sort((a, b) => b.rating - a.rating);
+        }
+        return list;
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('catalogGrid');
+        const emptyState = document.getElementById('emptyCatalogState');
+        const phones = getFilteredPhones();
+
+        if (phones.length === 0) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        grid.innerHTML = phones.map(phone => {
+          const sel = state.selections[phone.id];
+          const activeColor = phone.colors[sel.colorIdx];
+          const activeStorage = phone.storages[sel.storageIdx];
+          const finalPrice = phone.basePrice + activeStorage.delta;
+
+          return `
+            <article class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-volt-500/50 transition-all duration-300">
+              <div>
+                <!-- Top Row: Badge & Rating -->
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-volt-500/10 text-volt-600 dark:text-volt-400">
+                    ${phone.badge}
+                  </span>
+                  <div class="flex items-center gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <span class="text-amber-400">★</span> ${phone.rating}
+                  </div>
+                </div>
+
+                <!-- Phone SVG Graphic -->
+                <div class="py-3 bg-slate-50 dark:bg-slate-950/60 rounded-2xl mb-4 group-hover:scale-[1.02] transition-transform">
+                  ${createPhoneSVG(phone, activeColor, false)}
+                </div>
+
+                <!-- Title & Key Spec -->
+                <h3 class="text-lg font-extrabold tracking-tight">${phone.name}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">${phone.specs.chip}</p>
+
+                <!-- Color Selector -->
+                <div class="mt-4">
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-slate-500 dark:text-slate-400">Color</span>
+                    <span class="font-medium">${activeColor.name}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${phone.colors.map((c, idx) => `
+                      <button
+                        type="button"
+                        data-action="select-color"
+                        data-id="${phone.id}"
+                        data-idx="${idx}"
+                        title="${c.name}"
+                        aria-label="Select ${c.name}"
+                        class="w-6 h-6 rounded-full border-2 transition-transform ${idx === sel.colorIdx ? 'border-volt-500 scale-110 ring-2 ring-volt-500/30' : 'border-slate-300 dark:border-slate-700'}"
+                        style="background-color: ${c.hex}"
+                      ></button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Storage Selector -->
+                <div class="mt-3.5">
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mb-1.5">Storage</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${phone.storages.map((s, idx) => `
+                      <button
+                        type="button"
+                        data-action="select-storage"
+                        data-id="${phone.id}"
+                        data-idx="${idx}"
+                        class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+                          idx === sel.storageIdx
+                            ? 'bg-volt-600 text-white border-volt-600'
+                            : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-volt-500'
+                        }"
+                      >${s.size}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Price & Actions -->
+              <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-baseline justify-between mb-3">
+                  <span class="text-2xl font-extrabold">${formatPrice(finalPrice)}</span>
+                  <span class="text-xs text-slate-500">${phone.category}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-action="quick-specs"
+                    data-id="${phone.id}"
+                    class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  >
+                    Quick Specs
+                  </button>
+                  <button
+                    type="button"
+                    data-action="add-to-cart"
+                    data-id="${phone.id}"
+                    class="py-2.5 px-3 rounded-xl text-xs font-bold bg-volt-600 hover:bg-volt-700 text-white shadow-md shadow-volt-600/20 transition-colors"
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // ==================== 7. QUICK SPECS MODAL ====================
+      function openSpecsModal(phoneId) {
+        const phone = PHONES.find(p => p.id === phoneId);
+        if (!phone) return;
+        const sel = state.selections[phone.id];
+        const color = phone.colors[sel.colorIdx];
+        const storage = phone.storages[sel.storageIdx];
+        const price = phone.basePrice + storage.delta;
+
+        document.getElementById('specsModalTitle').textContent = `${phone.name} — Full Specifications`;
+        document.getElementById('specsModalBody').innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+            <div class="sm:col-span-5 bg-slate-50 dark:bg-slate-950 rounded-2xl p-4">
+              ${createPhoneSVG(phone, color, false)}
+              <div class="text-center mt-3">
+                <div class="text-xs text-slate-500">${color.name} • ${storage.size}</div>
+                <div class="text-2xl font-extrabold mt-0.5">${formatPrice(price)}</div>
+              </div>
+            </div>
+            <div class="sm:col-span-7 space-y-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                <div class="text-xs text-slate-500">Display</div>
+                <div class="font-semibold">${phone.specs.display}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                <div class="text-xs text-slate-500">Chipset</div>
+                <div class="font-semibold">${phone.specs.chip}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                <div class="text-xs text-slate-500">Camera System</div>
+                <div class="font-semibold">${phone.specs.camera}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                <div class="text-xs text-slate-500">Battery & Charging</div>
+                <div class="font-semibold">${phone.specs.battery}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                <div class="text-xs text-slate-500">Build & OS</div>
+                <div class="font-semibold">${phone.specs.durability} • ${phone.specs.os}</div>
+              </div>
+              <button
+                type="button"
+                id="modalAddCartBtn"
+                class="w-full mt-2 py-3 rounded-xl bg-volt-600 hover:bg-volt-700 text-white font-bold shadow-lg shadow-volt-600/20 transition-colors"
+              >
+                Add to Cart — ${formatPrice(price)}
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('modalAddCartBtn').onclick = () => {
+          addToCart(phone.id);
+          closeSpecsModal();
+        };
+
+        const modal = document.getElementById('specsModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeSpecsModal() {
+        const modal = document.getElementById('specsModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // ==================== 8. INTERACTIVE COMPARISON TOOL ====================
+      function initComparisonTool() {
+        const selectA = document.getElementById('compareSelectA');
+        const selectB = document.getElementById('compareSelectB');
+
+        const optionsHtml = PHONES.map(p => `<option value="${p.id}">${p.name} (${formatPrice(p.basePrice)})</option>`).join('');
+        selectA.innerHTML = optionsHtml;
+        selectB.innerHTML = optionsHtml;
+
+        selectA.value = PHONES[0].id;
+        selectB.value = PHONES[2].id;
+
+        selectA.addEventListener('change', renderComparison);
+        selectB.addEventListener('change', renderComparison);
+        renderComparison();
+      }
+
+      function renderComparison() {
+        const phoneA = PHONES.find(p => p.id === document.getElementById('compareSelectA').value);
+        const phoneB = PHONES.find(p => p.id === document.getElementById('compareSelectB').value);
+        if (!phoneA || !phoneB) return;
+
+        const rows = [
+          { label: 'Starting Price', valA: formatPrice(phoneA.basePrice), valB: formatPrice(phoneB.basePrice), highlight: true },
+          { label: 'Display', valA: phoneA.specs.display, valB: phoneB.specs.display },
+          { label: 'Chipset', valA: phoneA.specs.chip, valB: phoneB.specs.chip },
+          { label: 'Camera', valA: phoneA.specs.camera, valB: phoneB.specs.camera },
+          { label: 'Battery', valA: phoneA.specs.battery, valB: phoneB.specs.battery },
+          { label: 'Storage Options', valA: phoneA.specs.storage, valB: phoneB.specs.storage }
+        ];
+
+        document.getElementById('compareTableBody').innerHTML = `
+          <div class="grid grid-cols-2 gap-6 mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
+            <div class="text-center">
+              <div class="max-w-[140px] mx-auto">${createPhoneSVG(phoneA, phoneA.colors[0], false)}</div>
+              <div class="font-extrabold text-base mt-2">${phoneA.name}</div>
+              <div class="text-xs text-volt-600 dark:text-volt-400 font-semibold">${phoneA.category}</div>
+            </div>
+            <div class="text-center">
+              <div class="max-w-[140px] mx-auto">${createPhoneSVG(phoneB, phoneB.colors[0], false)}</div>
+              <div class="font-extrabold text-base mt-2">${phoneB.name}</div>
+              <div class="text-xs text-volt-600 dark:text-volt-400 font-semibold">${phoneB.category}</div>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${rows.map(r => `
+              <div class="rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 p-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center mb-2">${r.label}</div>
+                <div class="grid grid-cols-2 gap-4 text-center text-xs sm:text-sm ${r.highlight ? 'font-extrabold text-volt-600 dark:text-volt-400 text-base' : 'font-medium'}">
+                  <div>${r.valA}</div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">${r.valB}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // ==================== 9. SHOPPING CART LOGIC ====================
+      function addToCart(phoneId) {
+        const phone = PHONES.find(p => p.id === phoneId);
+        if (!phone) return;
+        const sel = state.selections[phone.id];
+        const color = phone.colors[sel.colorIdx];
+        const storage = phone.storages[sel.storageIdx];
+        const unitPrice = phone.basePrice + storage.delta;
+        const key = `${phone.id}|${color.name}|${storage.size}`;
+
+        const existing = state.cart.find(item => item.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            key,
+            phoneId: phone.id,
+            name: phone.name,
+            color: color.name,
+            colorHex: color.hex,
+            storage: storage.size,
+            unitPrice,
+            qty: 1
+          });
+        }
+
+        renderCart();
+        showToast(`Added ${phone.name} (${storage.size}) to cart`);
+      }
+
+      function updateCartQty(key, delta) {
+        const idx = state.cart.findIndex(i => i.key === key);
+        if (idx === -1) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        renderCart();
+      }
+
+      function removeCartItem(key) {
+        state.cart = state.cart.filter(i => i.key !== key);
+        renderCart();
+      }
+
+      function getCartTotals() {
+        const subtotal = state.cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+        const discount = state.promoApplied ? subtotal * 0.1 : 0;
+        const total = subtotal - discount;
+        const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        return { subtotal, discount, total, count };
+      }
+
+      function renderCart() {
+        const { subtotal, discount, total, count } = getCartTotals();
+
+        document.getElementById('cartBadge').textContent = count;
+        document.getElementById('drawerItemCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+        document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+        document.getElementById('cartTotal').textContent = formatPrice(total);
+
+        const discountRow = document.getElementById('cartDiscountRow');
+        if (state.promoApplied && subtotal > 0) {
+          discountRow.classList.remove('hidden');
+          discountRow.classList.add('flex');
+          document.getElementById('cartDiscount').textContent = `-${formatPrice(discount)}`;
+        } else {
+          discountRow.classList.add('hidden');
+          discountRow.classList.remove('flex');
+        }
+
+        const checkoutBtn = document.getElementById('proceedCheckoutBtn');
+        checkoutBtn.disabled = state.cart.length === 0;
+
+        const container = document.getElementById('cartItemsContainer');
+        if (state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12">
+              <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-4">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </div>
+              <p class="font-bold text-base">Your cart is empty</p>
+              <p class="text-xs text-slate-500 mt-1">Explore our catalog to add your next smartphone.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.cart.map(item => `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-bold text-sm truncate">${item.name}</div>
+              <div class="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
+                <span class="w-2.5 h-2.5 rounded-full inline-block border border-slate-400" style="background:${item.colorHex}"></span>
+                <span>${item.color}</span> • <span>${item.storage}</span>
+              </div>
+              <div class="font-extrabold text-sm text-volt-600 dark:text-volt-400 mt-1.5">${formatPrice(item.unitPrice * item.qty)}</div>
+            </div>
+            <div class="flex flex-col items-end gap-2 shrink-0">
+              <button type="button" data-cart-remove="${item.key}" class="text-xs text-slate-400 hover:text-rose-500 transition-colors">Remove</button>
+              <div class="flex items-center gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2 py-1">
+                <button type="button" data-cart-dec="${item.key}" class="w-6 h-6 flex items-center justify-center font-bold text-slate-600 dark:text-slate-300 hover:text-volt-500">−</button>
+                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                <button type="button" data-cart-inc="${item.key}" class="w-6 h-6 flex items-center justify-center font-bold text-slate-600 dark:text-slate-300 hover:text-volt-500">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function openCartDrawer() {
+        const overlay = document.getElementById('cartOverlay');
+        const drawer = document.getElementById('cartDrawer');
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCartDrawer() {
+        const overlay = document.getElementById('cartOverlay');
+        const drawer = document.getElementById('cartDrawer');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+
+      // ==================== 10. FAQ ACCORDION ====================
+      function renderFAQs() {
+        const container = document.getElementById('faqContainer');
+        container.innerHTML = FAQS.map((item, idx) => `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <button
+              type="button"
+              data-faq-idx="${idx}"
+              aria-expanded="false"
+              class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base hover:text-volt-600 dark:hover:text-volt-400 transition-colors"
+            >
+              <span>${item.q}</span>
+              <svg class="faq-chevron w-5 h-5 shrink-0 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              ${item.a}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // ==================== 11. EVENT LISTENERS ====================
+      function bindEvents() {
+        // Theme Toggle
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+        });
+
+        // Hero Shop Flagship
+        document.getElementById('heroShopFlagshipBtn').addEventListener('click', () => {
+          addToCart(PHONES[0].id);
+          openCartDrawer();
+        });
+
+        // Live Search
+        const searchInput = document.getElementById('navSearchInput');
+        searchInput.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          renderCatalog();
+        });
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+
+        // Category Filter Pills
+        document.getElementById('categoryPills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.cat-pill');
+          if (!btn) return;
+          state.category = btn.dataset.category;
+          document.querySelectorAll('.cat-pill').forEach(pill => {
+            const active = pill.dataset.category === state.category;
+            pill.className = active
+              ? 'cat-pill px-4 py-2 rounded-full text-sm font-semibold bg-volt-600 text-white shadow-md shadow-volt-600/20 transition-all'
+              : 'cat-pill px-4 py-2 rounded-full text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-volt-500 transition-all';
+          });
+          renderCatalog();
+        });
+
+        // Sort Dropdown
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          renderCatalog();
+        });
+
+        // Reset Filters
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          state.category = 'All';
+          state.search = '';
+          searchInput.value = '';
+          document.querySelector('[data-category="All"]').click();
+        });
+
+        // Catalog Card Delegated Events
+        document.getElementById('catalogGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const { action, id, idx } = btn.dataset;
+          if (action === 'select-color') {
+            state.selections[id].colorIdx = Number(idx);
+            renderCatalog();
+          } else if (action === 'select-storage') {
+            state.selections[id].storageIdx = Number(idx);
+            renderCatalog();
+          } else if (action === 'quick-specs') {
+            openSpecsModal(id);
+          } else if (action === 'add-to-cart') {
+            addToCart(id);
+          }
+        });
+
+        // Quick Specs Modal Close
+        document.getElementById('closeSpecsModalBtn').addEventListener('click', closeSpecsModal);
+        document.getElementById('specsModal').addEventListener('click', (e) => {
+          if (e.target.id === 'specsModal') closeSpecsModal();
+        });
+
+        // Cart Drawer Open/Close
+        document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+        document.getElementById('cartOverlay').addEventListener('click', (e) => {
+          if (e.target.id === 'cartOverlay') closeCartDrawer();
+        });
+
+        // Cart Item Actions
+        document.getElementById('cartItemsContainer').addEventListener('click', (e) => {
+          const inc = e.target.closest('[data-cart-inc]');
+          const dec = e.target.closest('[data-cart-dec]');
+          const rem = e.target.closest('[data-cart-remove]');
+          if (inc) updateCartQty(inc.dataset.cartInc, 1);
+          if (dec) updateCartQty(dec.dataset.cartDec, -1);
+          if (rem) removeCartItem(rem.dataset.cartRemove);
+        });
+
+        // Promo Code
+        document.getElementById('applyPromoBtn').addEventListener('click', () => {
+          const code = document.getElementById('promoInput').value.trim().toUpperCase();
+          const feedback = document.getElementById('promoFeedback');
+          feedback.classList.remove('hidden');
+
+          if (code === 'VOLT10') {
+            state.promoApplied = true;
+            feedback.textContent = 'Promo code VOLT10 applied! 10% off your order.';
+            feedback.className = 'text-xs mt-1.5 text-emerald-600 dark:text-emerald-400 font-medium';
+            renderCart();
+            showToast('Promo code VOLT10 applied!');
+          } else {
+            state.promoApplied = false;
+            feedback.textContent = 'Invalid promo code. Try VOLT10 for 10% off.';
+            feedback.className = 'text-xs mt-1.5 text-rose-500 font-medium';
+            renderCart();
+          }
+        });
+
+        // Checkout Modal Open
+        document.getElementById('proceedCheckoutBtn').addEventListener('click', () => {
+          if (state.cart.length === 0) return;
+          closeCartDrawer();
+          const { total, count } = getCartTotals();
+          document.getElementById('checkoutSummaryTotal').textContent = formatPrice(total);
+          document.getElementById('checkoutSummaryCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+          document.getElementById('checkoutForm').classList.remove('hidden');
+          document.getElementById('orderConfirmationView').classList.add('hidden');
+          document.getElementById('checkoutModalTitle').textContent = 'Secure Checkout';
+          document.getElementById('checkoutError').classList.add('hidden');
+
+          const modal = document.getElementById('checkoutModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+
+        // Checkout Modal Close
+        const closeCheckout = () => {
+          const modal = document.getElementById('checkoutModal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        };
+        document.getElementById('closeCheckoutBtn').addEventListener('click', closeCheckout);
+        document.getElementById('continueShoppingBtn').addEventListener('click', closeCheckout);
+
+        // Checkout Form Validation & Submission
+        document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('coName').value.trim();
+          const email = document.getElementById('coEmail').value.trim();
+          const address = document.getElementById('coAddress').value.trim();
+          const city = document.getElementById('coCity').value.trim();
+          const zip = document.getElementById('coZip').value.trim();
+          const card = document.getElementById('coCard').value.replace(/\s+/g, '');
+          const exp = document.getElementById('coExp').value.trim();
+          const cvc = document.getElementById('coCvc').value.trim();
+          const errEl = document.getElementById('checkoutError');
+
+          if (!name || !email || !email.includes('@') || !address || !city || !zip) {
+            errEl.textContent = 'Please complete all required shipping fields with a valid email.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (card.length < 12 || exp.length < 4 || cvc.length < 3) {
+            errEl.textContent = 'Please enter valid demo payment details (e.g., 16-digit card, MM/YY, CVC).';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          errEl.classList.add('hidden');
+          const { total, count } = getCartTotals();
+          const orderId = 'VM-' + Math.floor(100000 + Math.random() * 900000);
+
+          document.getElementById('confirmationDetails').innerHTML = `
+            <div class="flex justify-between"><span class="text-slate-500">Order Number</span><span class="font-mono font-bold">${orderId}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Customer</span><span class="font-semibold">${name}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Ship To</span><span class="font-semibold">${city}, ${zip}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Items</span><span class="font-semibold">${count}</span></div>
+            <div class="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-800"><span class="font-bold">Total Paid</span><span class="font-extrabold text-volt-600 dark:text-volt-400">${formatPrice(total)}</span></div>
+          `;
+
+          document.getElementById('checkoutForm').classList.add('hidden');
+          document.getElementById('orderConfirmationView').classList.remove('hidden');
+          document.getElementById('checkoutModalTitle').textContent = 'Order Summary';
+
+          // Clear cart & reset form
+          state.cart = [];
+          state.promoApplied = false;
+          document.getElementById('promoInput').value = '';
+          document.getElementById('promoFeedback').classList.add('hidden');
+          document.getElementById('checkoutForm').reset();
+          renderCart();
+        });
+
+        // FAQ Accordion
+        document.getElementById('faqContainer').addEventListener('click', (e) => {
+          const trigger = e.target.closest('.faq-trigger');
+          if (!trigger) return;
+          const content = trigger.nextElementSibling;
+          const chevron = trigger.querySelector('.faq-chevron');
+          const isOpen = !content.classList.contains('hidden');
+
+          content.classList.toggle('hidden');
+          chevron.classList.toggle('rotate-180', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      // ==================== 12. INITIALIZE APP ====================
+      renderHeroVisual();
+      renderCatalog();
+      initComparisonTool();
+      renderFAQs();
+      renderCart();
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
